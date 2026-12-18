@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConclusionRouteImport } from './routes/conclusion'
+import { Route as TwoRayRouteImport } from './routes/two-ray'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConclusionRoute = ConclusionRouteImport.update({
+  id: '/conclusion',
+  path: '/conclusion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TwoRayRoute = TwoRayRouteImport.update({
+  id: '/two-ray',
+  path: '/two-ray',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/conclusion': typeof ConclusionRoute
+  '/two-ray': typeof TwoRayRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/conclusion': typeof ConclusionRoute
+  '/two-ray': typeof TwoRayRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/conclusion': typeof ConclusionRoute
+  '/two-ray': typeof TwoRayRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/conclusion' | '/two-ray'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/conclusion' | '/two-ray'
+  id: '__root__' | '/' | '/conclusion' | '/two-ray'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConclusionRoute: typeof ConclusionRoute
+  TwoRayRoute: typeof TwoRayRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/conclusion': {
+      id: '/conclusion'
+      path: '/conclusion'
+      fullPath: '/conclusion'
+      preLoaderRoute: typeof ConclusionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/two-ray': {
+      id: '/two-ray'
+      path: '/two-ray'
+      fullPath: '/two-ray'
+      preLoaderRoute: typeof TwoRayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConclusionRoute: ConclusionRoute,
+  TwoRayRoute: TwoRayRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

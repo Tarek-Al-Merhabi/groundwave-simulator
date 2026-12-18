@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { TwoRay } from '@/components/simulator/two-ray';
+export const Route = createFileRoute('/two-ray')({ head: () => ({ meta: [{ title: 'Two-Ray Mobile Link · Groundwave Lab' }, { name: 'description', content: 'Simulate direct and ground-reflected mobile radio fields with horizontal and vertical polarization.' }, { property: 'og:title', content: 'Two-Ray Mobile Link · Groundwave Lab' }, { property: 'og:description', content: 'Compare free space with a two-ray BTS–MS link across three frequencies.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), component: TwoRay });

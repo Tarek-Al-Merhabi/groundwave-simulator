@@ -1,23 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute } from '@tanstack/react-router';
+import { Boundary } from '@/components/simulator/boundary';
+export const Route = createFileRoute('/')({ head: () => ({ meta: [{ title: 'Air–Soil Boundary · Groundwave Lab' }, { name: 'description', content: 'Interactive Fresnel reflection and transmission simulator for radio waves at an air-to-soil boundary.' }, { property: 'og:title', content: 'Air–Soil Boundary · Groundwave Lab' }, { property: 'og:description', content: 'Explore complex Fresnel coefficients at 900 MHz, 1800 MHz, and 6 GHz.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), component: Boundary });
